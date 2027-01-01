@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Académie Féminine Stanley | Réservation de matchs</title>
+<style>
+:root{--bg:#05090b;--panel:#10191d;--panel2:#142328;--cyan:#27dce5;--white:#f6fbfc;--muted:#a8b9bd;--red:#c92332}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+header{padding:18px clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #203237;background:#070d10;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.04em}.crest{width:48px;height:48px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:12px;font-weight:900;text-align:center;line-height:1.05}
+nav{display:flex;gap:22px}nav a{color:var(--white);text-decoration:none;font-size:14px;font-weight:700}nav a:hover{color:var(--cyan)}
+.hero{padding:68px clamp(18px,7vw,90px) 58px;background:radial-gradient(circle at 85% 25%,#123e45 0,transparent 32%),linear-gradient(125deg,#071014,#0a171b 60%,#071014);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-90px;width:380px;height:380px;border:2px solid #27dce522;border-radius:50%;box-shadow:0 0 0 28px #27dce511,0 0 0 60px #27dce509}
+.kicker{color:var(--cyan);font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(38px,7vw,76px);line-height:.98;max-width:760px;margin:14px 0 20px;text-transform:uppercase;font-weight:1000;letter-spacing:-.04em}
+h1 span{color:var(--cyan)}.hero p{max-width:590px;color:#d5e1e3;font-size:18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:0;border-radius:999px;padding:14px 22px;background:var(--cyan);color:#041012;font-weight:900;cursor:pointer;text-decoration:none;display:inline-block}.btn.secondary{background:transparent;color:var(--white);border:1px solid #527077}.btn:hover{filter:brightness(1.08)}
+main{max-width:1120px;margin:auto;padding:40px 20px 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}h2{font-size:28px;margin:0;text-transform:uppercase}h2 span{color:var(--cyan)}.sub{color:var(--muted);margin:5px 0 0}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.card{background:var(--panel);border:1px solid #24383d;border-radius:18px;padding:22px;box-shadow:0 12px 35px #0003}
+.card h3{margin:0 0 5px;font-size:19px}.card p{color:var(--muted);margin:0 0 18px;font-size:14px}
+label{display:block;font-size:13px;color:#dce8e9;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #365158;background:#071114;color:white;border-radius:10px;padding:12px;font:inherit}input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);border-color:var(--cyan)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.slot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;background:var(--panel2);border:1px solid #284249;border-radius:12px;margin-top:10px}.slot strong{display:block}.slot small{color:var(--muted)}.pill{font-size:11px;color:#041012;background:var(--cyan);padding:4px 9px;border-radius:99px;font-weight:900}.pill.pending{background:#f0c36b}.pill.booked{background:#d96d79;color:#190609}
+.list{display:grid;gap:10px}.empty{border:1px dashed #426168;border-radius:12px;padding:18px;color:var(--muted);text-align:center}
+.request{border:1px solid #2b4147;background:#0b1417;padding:14px;border-radius:12px}.request-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.request p{margin:7px 0;color:#c6d5d8}.request-actions{display:flex;gap:8px;margin-top:10px}.request-actions button{border:0;border-radius:8px;padding:8px 12px;font-weight:800;cursor:pointer}.approve{background:var(--cyan);color:#061113}.reject{background:#29383c;color:white}
+.notice{margin-top:20px;padding:14px 16px;border-left:3px solid var(--cyan);background:#102025;color:#c5d5d8;border-radius:0 10px 10px 0;font-size:13px}
+footer{border-top:1px solid #1c3035;padding:25px 20px;text-align:center;color:var(--muted);font-size:13px}.accent{color:var(--cyan)}
+@media(max-width:760px){nav{display:none}.grid{grid-template-columns:1fr}.hero{padding-top:50px}.row{grid-template-columns:1fr}.section-head{display:block}.section-head .btn{margin-top:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="crest">AF<br>3v3</div><div>ACADÉMIE FÉMININE<br><span class="accent">STANLEY</span></div></div>
+ <nav><a href="#disponibilites">Disponibilités</a><a href="#reserver">Réserver un match</a><a href="#gestion">Gestion</a></nav>
+</header>
+<section class="hero">
+ <div class="kicker">Fière. Forte. Déterminée.</div>
+ <h1>Un match?<br><span>Réservez votre date.</span></h1>
+ <p>Notre équipe affiche ses plages horaires disponibles. Votre équipe choisit un créneau et envoie une demande de match. Chaque réservation doit être approuvée par l’Académie Féminine Stanley.</p>
+ <div class="actions"><a class="btn" href="#disponibilites">Voir les disponibilités</a><a class="btn secondary" href="#reserver">Demander un match</a></div>
+</section>
+<main>
+ <section id="disponibilites">
+  <div class="section-head"><div><h2>Dates <span>disponibles</span></h2><p class="sub">Les créneaux affichés ici sont proposés par notre équipe.</p></div><span class="pill">Demandes sur approbation</span></div>
+  <div class="grid">
+   <div class="card"><h3>Prochains créneaux</h3><p>Choisissez un créneau libre pour envoyer votre demande.</p><div id="slots" class="list"><div class="empty">Aucun créneau publié pour le moment. Revenez bientôt!</div></div></div>
+   <div class="card" id="reserver"><h3>Demander un match</h3><p>Remplissez les informations de votre équipe. Nous vous contacterons pour confirmer.</p>
+    <form id="bookingForm">
+     <label for="team">Nom de votre équipe</label><input id="team" required placeholder="Ex. FC Rivales">
+     <div class="row"><div><label for="contact">Nom du responsable</label><input id="contact" required placeholder="Votre nom"></div><div><label for="email">Courriel</label><input id="email" type="email" required placeholder="nom@exemple.com"></div></div>
+     <label for="slotSelect">Créneau souhaité</label><select id="slotSelect" required><option value="">Choisir une disponibilité</option></select>
+     <label for="message">Message (facultatif)</label><textarea id="message" rows="3" placeholder="Catégorie d'âge, niveau, questions…"></textarea>
+     <button class="btn" type="submit" style="width:100%;margin-top:16px">Envoyer la demande</button>
+    </form><div class="notice">L’envoi d’une demande ne confirme pas le match. Votre réservation devient confirmée seulement après approbation.</div>
+   </div>
+  </div>
+ </section>
+ <section id="gestion" style="margin-top:46px">
+  <div class="section-head"><div><h2>Espace <span>gestion</span></h2><p class="sub">Ajoutez les disponibilités de votre équipe et gérez les demandes.</p></div></div>
+  <div class="grid">
+   <div class="card"><h3>Ajouter une disponibilité</h3><p>Cette zone de démonstration vous permet de tester le calendrier.</p>
+    <form id="slotForm"><div class="row"><div><label for="date">Date</label><input id="date" type="date" required></div><div><label for="time">Heure</label><input id="time" type="time" required></div></div><label for="duration">Durée</label><select id="duration"><option>60 minutes</option><option>90 minutes</option><option>120 minutes</option></select><label for="place">Lieu (facultatif)</label><input id="place" placeholder="À préciser plus tard"><button class="btn" type="submit" style="width:100%;margin-top:16px">Publier le créneau</button></form>
+   </div>
+   <div class="card"><h3>Demandes reçues</h3><p>Approuvez ou refusez les demandes envoyées par les autres équipes.</p><div id="requests" class="list"><div class="empty">Aucune demande reçue pour le moment.</div></div></div>
+  </div>
+  <div class="notice">Prototype de prévisualisation : les données sont conservées dans ce navigateur seulement. Pour recevoir de vraies réservations d'autres équipes sur Internet, il faudra connecter ce site à une base de données et le publier sur un hébergement web.</div>
+ </section>
+</main>
+<footer>© Académie Féminine Stanley · <span class="accent">Fière. Forte. Déterminée.</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+let slots=JSON.parse(localStorage.getItem('afs_slots')||'[]');
+let requests=JSON.parse(localStorage.getItem('afs_requests')||'[]');
+function save(){localStorage.setItem('afs_slots',JSON.stringify(slots));localStorage.setItem('afs_requests',JSON.stringify(requests));render()}
+function fmt(s){return new Date(s.date+'T00:00:00').toLocaleDateString('fr-CA',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+function render(){
+ const slotBox=$('slots'),select=$('slotSelect');
+ slotBox.innerHTML='';select.innerHTML='<option value="">Choisir une disponibilité</option>';
+ const available=slots.filter(s=>!requests.some(r=>r.slotId===s.id&&r.status==='Approuvée'));
+ if(!available.length)slotBox.innerHTML='<div class="empty">Aucun créneau publié pour le moment. Revenez bientôt!</div>';
+ available.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(s=>{
+  const el=document.createElement('div');el.className='slot';el.innerHTML=`<div><strong>${fmt(s)} · ${s.time}</strong><small>${s.duration}${s.place?' · '+escapeHtml(s.place):''}</small></div><span class="pill">Libre</span>`;slotBox.append(el);
+  const op=document.createElement('option');op.value=s.id;op.textContent=fmt(s)+' · '+s.time;select.append(op);
+ });
+ const box=$('requests');box.innerHTML='';
+ if(!requests.length)box.innerHTML='<div class="empty">Aucune demande reçue pour le moment.</div>';
+ requests.forEach(r=>{
+  const el=document.createElement('div');el.className='request';
+  el.innerHTML=`<div class="request-top"><strong>${escapeHtml(r.team)}</strong><span class="pill ${r.status==='En attente'?'pending':r.status==='Approuvée'?'':'booked'}">${r.status}</span></div><p>${escapeHtml(r.slotLabel)}<br>${escapeHtml(r.contact)} · ${escapeHtml(r.email)}</p>${r.message?'<p>'+escapeHtml(r.message)+'</p>':''}`;
+  if(r.status==='En attente'){const actions=document.createElement('div');actions.className='request-actions';const a=document.createElement('button');a.className='approve';a.textContent='Approuver';a.onclick=()=>{r.status='Approuvée';save()};const b=document.createElement('button');b.className='reject';b.textContent='Refuser';b.onclick=()=>{r.status='Refusée';save()};actions.append(a,b);el.append(actions)}
+  box.append(el);
+ });
+}
+function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('slotForm').addEventListener('submit',e=>{e.preventDefault();slots.push({id:crypto.randomUUID(),date:$('date').value,time:$('time').value,duration:$('duration').value,place:$('place').value});save();e.target.reset()});
+$('bookingForm').addEventListener('submit',e=>{e.preventDefault();const s=slots.find(x=>x.id===$('slotSelect').value);if(!s)return;requests.push({id:crypto.randomUUID(),team:$('team').value,contact:$('contact').value,email:$('email').value,slotId:s.id,slotLabel:fmt(s)+' · '+s.time,status:'En attente',message:$('message').value});save();e.target.reset();alert('Votre demande a été ajoutée à la liste de démonstration. Elle est en attente d’approbation.')});
+render();
+</script>
+</body>
+</html>
