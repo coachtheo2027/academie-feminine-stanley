@@ -93,7 +93,30 @@ function render(){
 }
 function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('slotForm').addEventListener('submit',e=>{e.preventDefault();slots.push({id:crypto.randomUUID(),date:$('date').value,time:$('time').value,duration:$('duration').value,place:$('place').value});save();e.target.reset()});
-$('bookingForm').addEventListener('submit',e=>{e.preventDefault();const s=slots.find(x=>x.id===$('slotSelect').value);if(!s)return;requests.push({id:crypto.randomUUID(),team:$('team').value,contact:$('contact').value,email:$('email').value,slotId:s.id,slotLabel:fmt(s)+' · '+s.time,status:'En attente',message:$('message').value});save();e.target.reset();alert('Votre demande a été ajoutée à la liste de démonstration. Elle est en attente d’approbation.')});
+$('bookingForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const s = slots.find(x => x.id === $('slotSelect').value);
+  if (!s) return;
+
+  const { error } = await supabase.from('bookings').insert({
+    parent_name: $('contact').value,
+    email: $('email').value,
+    team_name: $('team').value,
+    booking_date: s.date,
+    start_time: s.time,
+    end_time: s.time,
+    status: 'pending'
+  });
+
+  if (error) {
+    alert('Erreur: ' + error.message);
+    return;
+  }
+
+  e.target.reset();
+  alert('Votre demande a été envoyée. Elle est en attente d’approbation.');
+});
 render();
 </script>
 
