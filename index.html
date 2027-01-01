@@ -95,6 +95,35 @@ function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 $('slotForm').addEventListener('submit',e=>{e.preventDefault();slots.push({id:crypto.randomUUID(),date:$('date').value,time:$('time').value,duration:$('duration').value,place:$('place').value});save();e.target.reset()});
 $('bookingForm').addEventListener('submit',e=>{e.preventDefault();const s=slots.find(x=>x.id===$('slotSelect').value);if(!s)return;requests.push({id:crypto.randomUUID(),team:$('team').value,contact:$('contact').value,email:$('email').value,slotId:s.id,slotLabel:fmt(s)+' · '+s.time,status:'En attente',message:$('message').value});save();e.target.reset();alert('Votre demande a été ajoutée à la liste de démonstration. Elle est en attente d’approbation.')});
 render();
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://mxmjqsayukatqvaofzig.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_QVqyhCTVLz2mPYtpDaxH_g_0ZkEfhcK';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function checkConnection() {
+  const { error } = await supabase
+    .from('match_slots')
+    .select('id')
+    .limit(1);
+
+  if (error) {
+    console.error('Connection error:', error.message);
+    return;
+  }
+
+  console.log('Académie Féminine Stanley connected!');
+}
+
+checkConnection();
 </script>
+
 </body>
 </html>
