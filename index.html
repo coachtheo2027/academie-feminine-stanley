@@ -127,33 +127,5 @@ checkConnection();
 
 
 
-
-const supabase = createClient(
-
-);
-
-async function checkConnection() {
-  const status = document.getElementById('connection-status');
-
-  const { error } = await supabase
-    .from('match_slots')
-    .select('id')
-    .limit(1);
-
-  if (error) {
-    console.error('Supabase connection error:', error);
-    if (status) status.textContent = 'Connection failed';
-    return;
-  }
-
-  console.log('Académie Féminine Stanley connected!');
-
-  if (status) status.textContent = 'Connected to Supabase';
-}
-
-checkConnection();
-</script>
-
-
 </body>
 </html>
