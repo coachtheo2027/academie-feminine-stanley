@@ -129,7 +129,7 @@ render();
 const SUPABASE_URL = 'https://mxmjqsayukatqvaofzig.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_QVqyhCTVLz2mPYtpDaxH_g_0ZkEfhcK';
 
-const supabase = createClient(
+window.supabase = createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
