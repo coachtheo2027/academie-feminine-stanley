@@ -96,9 +96,8 @@ $('slotForm').addEventListener('submit',e=>{e.preventDefault();slots.push({id:cr
 $('bookingForm').addEventListener('submit',e=>{e.preventDefault();const s=slots.find(x=>x.id===$('slotSelect').value);if(!s)return;requests.push({id:crypto.randomUUID(),team:$('team').value,contact:$('contact').value,email:$('email').value,slotId:s.id,slotLabel:fmt(s)+' · '+s.time,status:'En attente',message:$('message').value});save();e.target.reset();alert('Votre demande a été ajoutée à la liste de démonstration. Elle est en attente d’approbation.')});
 render();
 </script>
-<script type="module">
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+
 
 const SUPABASE_URL = 'https://mxmjqsayukatqvaofzig.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_QVqyhCTVLz2mPYtpDaxH_g_0ZkEfhcK';
