@@ -92,7 +92,45 @@ function render(){
  });
 }
 function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('slotForm').addEventListener('submit',e=>{e.preventDefault();slots.push({id:crypto.randomUUID(),date:$('date').value,time:$('time').value,duration:$('duration').value,place:$('place').value});save();e.target.reset()});
+$('slotForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const date = $('date').value;
+  const time = $('time').value;
+  const duration = parseInt($('duration').value);
+  const place = $('place').value;
+
+  const startsAt = new Date(`${date}T${time}`);
+  const endsAt = new Date(startsAt.getTime() + duration * 60000);
+
+  const { data, error } = await window.supabase
+    .from('match_slots')
+    .insert({
+      starts_at: startsAt.toISOString(),
+      ends_at: endsAt.toISOString(),
+      location: place,
+      is_open: true
+    })
+    .select()
+    .single();
+
+  if (error) {
+    alert('Erreur: ' + error.message);
+    return;
+  }
+
+  slots.push({
+    id: data.id,
+    date,
+    time,
+    duration: String(duration),
+    place
+  });
+
+  save();
+  e.target.reset();
+  alert('Disponibilité ajoutée avec succès!');
+});
 $('bookingForm').addEventListener('submit', async e => {
   e.preventDefault();
 
