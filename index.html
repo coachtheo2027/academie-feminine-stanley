@@ -104,8 +104,12 @@ $('bookingForm').addEventListener('submit', async e => {
     email: $('email').value,
     team_name: $('team').value,
     booking_date: s.date,
-    start_time: s.time,
-    end_time: s.time,
+   start_time: s.time,
+end_time: (() => {
+  const [h, m] = s.time.split(':').map(Number);
+  const end = new Date(2000, 0, 1, h, m + parseInt(s.duration));
+  return end.toTimeString().slice(0, 5);
+})(),
     status: 'pending'
   });
 
