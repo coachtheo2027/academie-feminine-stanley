@@ -95,7 +95,7 @@ function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 $('slotForm').addEventListener('submit',e=>{e.preventDefault();slots.push({id:crypto.randomUUID(),date:$('date').value,time:$('time').value,duration:$('duration').value,place:$('place').value});save();e.target.reset()});
 $('bookingForm').addEventListener('submit',e=>{e.preventDefault();const s=slots.find(x=>x.id===$('slotSelect').value);if(!s)return;requests.push({id:crypto.randomUUID(),team:$('team').value,contact:$('contact').value,email:$('email').value,slotId:s.id,slotLabel:fmt(s)+' · '+s.time,status:'En attente',message:$('message').value});save();e.target.reset();alert('Votre demande a été ajoutée à la liste de démonstration. Elle est en attente d’approbation.')});
 render();
-
+</script>
 <script type="module">
 import { createClient } from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
