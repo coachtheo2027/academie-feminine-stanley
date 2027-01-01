@@ -99,7 +99,7 @@ $('bookingForm').addEventListener('submit', async e => {
   const s = slots.find(x => x.id === $('slotSelect').value);
   if (!s) return;
 
-  const { error } = await supabase.from('bookings').insert({
+const { error } = await window.supabase.from('bookings').insert({
     parent_name: $('contact').value,
     email: $('email').value,
     team_name: $('team').value,
