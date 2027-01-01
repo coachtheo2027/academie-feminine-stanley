@@ -123,7 +123,41 @@ async function checkConnection() {
 }
 
 checkConnection();
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'YOUR_PROJECT_URL';
+const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function checkConnection() {
+  const status = document.getElementById('connection-status');
+
+  const { error } = await supabase
+    .from('match_slots')
+    .select('id')
+    .limit(1);
+
+  if (error) {
+    console.error('Supabase connection error:', error);
+    if (status) status.textContent = 'Connection failed';
+    return;
+  }
+
+  console.log('Académie Féminine Stanley connected!');
+
+  if (status) status.textContent = 'Connected to Supabase';
+}
+
+checkConnection();
 </script>
+
 
 </body>
 </html>
