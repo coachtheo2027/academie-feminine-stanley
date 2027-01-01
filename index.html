@@ -191,6 +191,27 @@ checkConnection();
 
 
 
+<div id="admin-login" style="padding:20px;max-width:400px;margin:auto;">
+  <h2>Admin Login</h2>
+  <input id="admin-email" type="email" placeholder="Admin email" style="display:block;width:100%;padding:12px;margin:10px 0;">
+  <input id="admin-password" type="password" placeholder="Password" style="display:block;width:100%;padding:12px;margin:10px 0;">
+  <button id="admin-login-button">Log in</button>
+  <p id="admin-message"></p>
+</div>
 
+<script>
+document.getElementById('admin-login-button').addEventListener('click', async () => {
+  const email = document.getElementById('admin-email').value;
+  const password = document.getElementById('admin-password').value;
+  const message = document.getElementById('admin-message');
+
+  const { error } = await window.supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  message.textContent = error ? error.message : 'Admin login successful!';
+});
+</script>
 </body>
 </html>
