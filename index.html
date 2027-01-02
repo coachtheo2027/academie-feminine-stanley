@@ -220,7 +220,7 @@ document.getElementById('admin-login-button').addEventListener('click', async ()
 
     if (error) throw error;
 
-    message.textContent = 'Admin login successful!';
+   message.textContent = 'Admin login successful! User: ' + window.supabase.auth.getUser();
   } catch (error) {
     message.textContent = 'Login error: ' + error.message;
   }
